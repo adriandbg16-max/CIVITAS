@@ -3,9 +3,9 @@
   "landingPage": "/",
   "preferredVersions": { "php": "8.2", "wp": "latest" },
   "steps": [
-    { "step": "login", "username": "admin", "password": "password" },
     { "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://raw.githubusercontent.com/adriandbg16-max/CIVITAS/main/civitas-gestion.zip" }, "options": { "activate": true } },
     { "step": "installTheme", "themeData": { "resource": "url", "url": "https://raw.githubusercontent.com/adriandbg16-max/CIVITAS/main/civitas-theme.zip" }, "options": { "activate": true } },
-    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; update_option('blogname','Civitas'); echo 'ok';" }
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; update_option('blogname','Civitas'); if(!username_exists('gestor')){ $id=wp_create_user('gestor','demo-civitas-2026','gestor@example.test'); (new WP_User($id))->set_role('civitas_gestor'); } echo 'ok';" },
+    { "step": "login", "username": "gestor", "password": "demo-civitas-2026" }
   ]
 }
