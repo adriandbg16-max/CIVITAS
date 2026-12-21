@@ -9,62 +9,109 @@
   /* Programa de ejemplo por si la base de datos no responde. */
   var FALLBACK = [{ id: 1, published: true, virtual: true, title: 'Docente Cívico', summary: 'Programa de Inteligencia Cívica.', duration: '300 horas · 3 meses', level: 'EGB o equivalente', image: 'upt-foto3.jpg', tr: {} }];
   function loc(c) { var t = (c.tr && c.tr[lang]) || {}; return { title: t.title || c.title, summary: t.summary || c.summary, description: t.description || c.description, duration: t.duration || c.duration, level: t.level || c.level }; }
-  var list = function (a) { return a.map(function (x) { return '<p>' + h(x) + '</p>'; }).join(''); };
-  var sec = function (cls, inner) { return '<section class="' + cls + '"><div class="wrap">' + inner + '</div></section>'; };
+  var list = function (a, cls) { return a.map(function (x) { return '<p class="mt-4 text-lg leading-relaxed ' + (cls || 'text-muted-foreground') + '">' + h(x) + '</p>'; }).join(''); };
+  var sec = function (cls, inner, w) { return '<section class="py-16 sm:py-24 ' + cls + '"><div class="reveal mx-auto px-4 sm:px-6 ' + (w || 'max-w-7xl') + '">' + inner + '</div></section>'; };
+  var head = function (k, title, dark) { return (k ? '<p class="eyebrow' + (dark ? ' !text-[#e0c488]' : '') + '">' + h(k) + '</p>' : '') + '<h2 class="mt-3 text-balance text-3xl font-semibold leading-tight sm:text-[2.6rem] ' + (dark ? 'text-white' : 'text-primary') + '">' + h(title) + '</h2>'; };
+  var quoteBox = function (q, dark) { return '<blockquote class="mt-5 border-l-4 border-[#b58b3f] pl-5 font-heading text-xl italic leading-relaxed ' + (dark ? 'text-[#e8d3a3]' : 'text-primary') + '">' + h(q) + '</blockquote>'; };
+  var card = function (title, body) { return '<div class="border-t-4 border-[#b58b3f] bg-white p-7 shadow-lg"><h3 class="text-2xl font-semibold text-primary">' + h(title) + '</h3><p class="mt-3 leading-relaxed text-muted-foreground">' + h(body) + '</p></div>'; };
+  var BTN = 'inline-flex items-center justify-center rounded px-7 py-3.5 text-[0.95rem] font-semibold transition ';
+  var GOLD = BTN + 'bg-[#b58b3f] text-white hover:bg-[#9c7733]', NAVY = BTN + 'bg-primary text-primary-foreground hover:bg-[#14202e]';
+  var arrow = '<svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var FLAGS = {
+    es: "<rect width='30' height='20' fill='#aa151b'/><rect y='5' width='30' height='10' fill='#f1bf00'/>",
+    en: "<rect width='30' height='20' fill='#012169'/><path d='M0 0L30 20M30 0L0 20' stroke='#fff' stroke-width='4'/><path d='M0 0L30 20M30 0L0 20' stroke='#c8102e' stroke-width='1.6'/><path d='M15 0V20M0 10H30' stroke='#fff' stroke-width='6'/><path d='M15 0V20M0 10H30' stroke='#c8102e' stroke-width='3.4'/>",
+    fr: "<rect width='10' height='20' fill='#002654'/><rect x='10' width='10' height='20' fill='#fff'/><rect x='20' width='10' height='20' fill='#ce1126'/>",
+    de: "<rect width='30' height='20' fill='#000'/><rect y='6.67' width='30' height='6.67' fill='#dd0000'/><rect y='13.33' width='30' height='6.67' fill='#ffce00'/>"
+  };
+  var flag = function (k, size) { return '<svg viewBox="0 0 30 20" class="' + (size || 'h-3.5 w-5') + ' rounded-[3px] shadow-[0_0_0_1px_rgba(0,0,0,0.18)]" aria-hidden="true">' + FLAGS[k] + '</svg>'; };
 
   function programs(t) {
-    var cs = (courses || FALLBACK);
-    return '<div class="cards">' + cs.map(function (c) { var x = loc(c);
-      return '<article class="card">' + (c.image ? '<img src="' + h(c.image) + '" alt="">' : '') + '<h3>' + h(x.title) + '</h3><p>' + h(x.summary) + '</p>' + (x.description ? '<p>' + h(x.description) + '</p>' : '') +
-        '<p class="tags">' + [x.duration, x.level, c.virtual ? t.online : '', c.presencial ? t.inperson : ''].filter(Boolean).map(function (v) { return '<span>' + h(v) + '</span>'; }).join('') + '</p><a class="btn navy" href="#matricula" data-pick="' + c.id + '">' + h(t.enrollIn) + '</a></article>'; }).join('') + '</div>';
+    return '<div class="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">' + (courses || FALLBACK).map(function (c) { var x = loc(c);
+      return '<article class="flex flex-col overflow-hidden bg-white shadow-lg ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-2xl">' + (c.image ? '<img src="' + h(c.image) + '" alt="" class="h-48 w-full object-cover">' : '') +
+        '<div class="flex flex-1 flex-col border-t-4 border-[#b58b3f] p-6"><h3 class="text-2xl font-semibold text-primary">' + h(x.title) + '</h3><p class="mt-3 text-muted-foreground">' + h(x.summary) + '</p>' + (x.description ? '<p class="mt-3 text-sm text-muted-foreground">' + h(x.description) + '</p>' : '') +
+        '<p class="mt-4 flex flex-wrap gap-2">' + [x.duration, x.level, c.virtual ? t.online : '', c.presencial ? t.inperson : ''].filter(Boolean).map(function (v) { return '<span class="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">' + h(v) + '</span>'; }).join('') + '</p>' +
+        '<div class="mt-auto pt-6"><a class="' + NAVY + ' w-full" href="#matricula" data-pick="' + c.id + '">' + h(t.enrollIn) + arrow + '</a></div></div></article>'; }).join('') +
+      '<div class="border-2 border-dashed border-[#b58b3f]/60 bg-white/60 p-6 md:col-span-1 lg:col-span-2"><h3 class="text-xl font-semibold text-primary">' + h(t.more) + '</h3>' + new Array(11).join('<i class="block h-8 border-b border-border"></i>') + '</div></div>';
+  }
+  function hero(t) {
+    var vid = cfg && cfg.hero_video !== undefined ? cfg.hero_video : 'portada-calle.mp4', poster = (cfg && cfg.hero_poster) || 'portada.jpg';
+    return '<section class="relative isolate overflow-hidden text-white"><div class="absolute inset-0 overflow-hidden bg-[#0f1c2a]" aria-hidden="true"><img src="' + h(poster) + '" alt="" class="animate-kenburns absolute inset-0 h-full w-full object-cover">' +
+      (vid ? '<video class="absolute inset-0 h-full w-full object-cover" src="' + h(vid) + '" autoplay muted loop playsinline></video>' : '') +
+      '<div class="absolute inset-0 bg-[#0f1c2a]/55"></div><div class="absolute inset-0 bg-gradient-to-r from-[#0f1c2a]/90 via-[#0f1c2a]/60 to-[#0f1c2a]/15"></div></div>' +
+      '<div class="relative mx-auto flex min-h-[94svh] max-w-7xl items-end px-4 pb-16 pt-44 sm:px-6"><div class="animate-heroin max-w-3xl"><p class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#e0c488]"><span class="h-px w-10 bg-[#e0c488]"></span>' + h(t.welcome) + '</p>' +
+      '<h1 class="mt-6 text-balance text-[2.5rem] font-semibold leading-[1.08] sm:text-6xl lg:text-[4.2rem]">' + h(t.tagline) + '</h1><p class="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/85">' + h(t.intro) + '</p>' +
+      '<div class="mt-9 flex flex-col gap-3 sm:flex-row"><a class="' + BTN + 'bg-white text-[#14202e] hover:bg-[#f1ead9]" href="#matricula">' + h(t.enrollBtn) + arrow + '</a><a class="' + BTN + 'border border-white/50 text-white hover:bg-white/10" href="#home" data-go="programas">' + h(t.progBtn) + '</a></div></div></div></section>';
+  }
+  function phrases(t) {
+    return '<section class="bg-primary text-primary-foreground"><div class="mx-auto max-w-5xl px-4 py-14 text-center sm:px-6"><div class="mx-auto mb-6 h-px w-12 bg-[#d2ae6a]"></div><div class="flex min-h-[7rem] items-center justify-center" aria-live="polite"><p id="quote" class="text-balance font-heading text-2xl font-medium italic leading-snug transition-all duration-500 sm:text-[2.2rem]"></p></div>' +
+      '<div class="mt-5 flex justify-center gap-2">' + t.quotes.map(function (q, i) { return '<button type="button" data-q="' + i + '" aria-label="' + (i + 1) + '" class="qdot h-2 w-2 rounded-full bg-white/30 transition-all"></button>'; }).join('') + '</div></div></section>';
   }
   var PAGES = {
     home: function (t) {
-      var vid = cfg && cfg.hero_video !== undefined ? cfg.hero_video : 'portada-calle.mp4', poster = (cfg && cfg.hero_poster) || 'portada.jpg';
       var gal = (cfg && cfg.gallery && cfg.gallery.length) ? cfg.gallery : [1, 2, 3, 4, 5].map(function (i) { return 'upt-foto' + i + '.jpg'; });
-      return '<div class="hero"><img class="bg" src="' + h(poster) + '" alt="">' + (vid ? '<video src="' + h(vid) + '" autoplay muted loop playsinline></video>' : '') + '<div class="shade"></div><div class="wrap"><p class="kicker">' + h(t.welcome) + '</p><h1>' + h(t.tagline) + '</h1><p>' + h(t.intro) + '</p><a class="btn" href="#matricula">' + h(t.enrollBtn) + '</a><a class="btn alt" href="#home" data-go="programas">' + h(t.progBtn) + '</a></div></div>' +
-        sec('white', '<div class="two"><figure><img src="upt-mesa.jpg" alt=""></figure><div><p>' + h(t.caption) + '</p>' + t.marisol.map(function (q) { return '<blockquote>' + h(q) + '</blockquote>'; }).join('') + '</div></div>') +
-        '<div id="programas"></div>' + sec('', '<p class="kicker">' + h(t.offerK) + '</p><h2>' + h(t.offerT) + '</h2><p>' + h(t.offerS) + '</p>' + list(t.method) + '<h3 style="margin-top:28px">' + h(t.progT) + '</h3>' + programs(t) + '<div class="slot"><h3>' + h(t.more) + '</h3>' + new Array(11).join('<i></i>') + '</div>') +
-        sec('dark', '<p class="kicker">' + h(t.founderK) + '</p><h2>Manuel Juan Estévez Gil</h2><p>' + h(t.founder) + '</p><blockquote>' + h(t.founderQ) + '</blockquote>') +
-        sec('white', '<div class="two" style="align-items:start"><div><p class="kicker">' + h(t.socialK) + '</p><h2>' + h(t.socialT) + '</h2>' + list(t.social) + '</div><div><p class="kicker">Universidad para Todos</p><h2>' + h(t.valuesT) + '</h2><p>' + h(t.valuesP) + '</p><p><strong>' + h(t.creed) + '</strong></p><blockquote>' + h(t.quotes[1]) + '</blockquote></div></div>') +
-        sec('', '<div class="strip">' + gal.slice(0, 5).map(function (u) { return '<img src="' + h(u) + '" alt="">'; }).join('') + '</div>');
+      return hero(t) + phrases(t) +
+        sec('bg-white', '<div class="grid items-center gap-12 lg:grid-cols-2"><img src="upt-mesa.jpg" alt="" class="w-full shadow-2xl"><div><p class="text-lg leading-relaxed text-muted-foreground">' + h(t.caption) + '</p>' + t.marisol.map(function (q) { return quoteBox(q); }).join('') + '</div></div>') +
+        '<div id="programas" class="scroll-mt-28"></div>' + sec('', head(t.offerK, t.offerT) + list([t.offerS].concat(t.method)) + '<h3 class="mt-10 text-2xl font-semibold text-primary">' + h(t.progT) + '</h3>' + programs(t)) +
+        sec('bg-[#14202e] text-white', head(t.founderK, 'Manuel Juan Estévez Gil', 1) + list([t.founder], 'text-white/80') + quoteBox(t.founderQ, 1), 'max-w-4xl') +
+        sec('bg-white', '<div class="grid gap-14 lg:grid-cols-2"><div>' + head(t.socialK, t.socialT) + list(t.social) + '</div><div>' + head('Universidad para Todos', t.valuesT) + list([t.valuesP, t.creed]) + quoteBox(t.quotes[1]) + '</div></div>') +
+        sec('', '<div class="grid grid-cols-2 gap-3 md:grid-cols-5">' + gal.slice(0, 5).map(function (u) { return '<img src="' + h(u) + '" alt="" class="h-44 w-full object-cover shadow-md">'; }).join('') + '</div>');
     },
     certificacion: function (t) {
-      var c = t.c;
-      return sec('', '<p class="kicker">' + h(t.certK) + '</p><h2>' + h(t.open) + '</h2>' + list(t.lead) + '<a class="btn" href="#matricula">' + h(t.enrollBtn) + '</a>') +
-        sec('white', '<div class="two" style="align-items:start"><div><div class="card"><h3>' + h(t.exT) + '</h3><p>' + h(t.ex) + '</p></div></div><div><h3>' + h(t.howT) + '</h3><p>' + h(t.how) + '</p><ol class="steps">' + t.steps.map(function (x) { return '<li>' + h(x) + '</li>'; }).join('') + '</ol></div></div>') +
-        sec('', '<h2 style="text-align:center">' + h(t.sampleT) + '</h2><div class="cert"><div class="mark">' + h(t.sample) + '</div><img src="upt-globo.png" alt=""><h3>UNIVERSIDAD PARA TODOS</h3><p><b>' + h(c.motto) + '</b></p><p class="who">' + h(c.who) + '</p><p class="big">' + h(c.certifies) + '</p><p class="big">' + h(c.name) + '</p><p>' + h(c.shown) + '</p><p class="big">' + h(c.course) + '</p><p>' + h(c.recog) + '</p><p><b>' + h(c.motto2) + '</b></p><div class="foot"><span>' + h(c.date) + ': __/__/____<br>' + h(c.reg) + ': ____</span><span>' + h(c.dir) + '</span></div></div>' +
-          '<div class="carnet" style="max-width:860px;margin-left:auto;margin-right:auto"><div><div class="mark">' + h(t.sample) + '</div><img src="upt-globo.png" alt=""><b>' + h(c.certifies) + ' ' + h(c.name) + '</b><br>' + h(c.shown) + ' <b>' + h(c.course) + '</b></div><div><div class="mark">' + h(t.sample) + '</div><img src="upt-globo.png" alt=""><b>' + h(c.motto2) + '</b><br>' + h(c.card) + '</div></div>') +
-        sec('dark', t.why.map(function (x) { return '<p>— ' + h(x) + '</p>'; }).join(''));
+      var c = t.c, mark = '<div class="mark">' + h(t.sample) + '</div>';
+      return sec('', head(t.certK, t.open) + list(t.lead) + '<a class="' + GOLD + ' mt-8" href="#matricula">' + h(t.enrollBtn) + arrow + '</a>') + phrases(t) +
+        sec('bg-white', '<div class="grid items-start gap-12 lg:grid-cols-2">' + card(t.exT, t.ex) + '<div><h3 class="text-2xl font-semibold text-primary">' + h(t.howT) + '</h3><p class="mt-2 text-muted-foreground">' + h(t.how) + '</p><ol class="mt-6 space-y-3">' + t.steps.map(function (x, i) { return '<li class="flex items-start gap-4 border bg-background p-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">' + (i + 1) + '</span><span>' + h(x) + '</span></li>'; }).join('') + '</ol></div></div>') +
+        sec('', '<h2 class="text-center text-3xl font-semibold text-primary">' + h(t.sampleT) + '</h2><div class="cert mt-8">' + mark + '<img src="upt-globo.png" alt=""><h3>UNIVERSIDAD PARA TODOS</h3><p><b>' + h(c.motto) + '</b></p><p class="who">' + h(c.who) + '</p><p class="big">' + h(c.certifies) + '</p><p class="big">' + h(c.name) + '</p><p>' + h(c.shown) + '</p><p class="big">' + h(c.course) + '</p><p>' + h(c.recog) + '</p><p><b>' + h(c.motto2) + '</b></p><div class="sign"><span>' + h(c.date) + ': __/__/____<br>' + h(c.reg) + ': ____</span><span>' + h(c.dir) + '</span></div></div>' +
+          '<div class="carnet"><div>' + mark + '<img src="upt-globo.png" alt=""><b>' + h(c.certifies) + ' ' + h(c.name) + '</b><br>' + h(c.shown) + ' <b>' + h(c.course) + '</b></div><div>' + mark + '<img src="upt-globo.png" alt=""><b>' + h(c.motto2) + '</b><br>' + h(c.card) + '</div></div>') +
+        sec('bg-[#14202e] text-white', t.why.map(function (x) { return '<p class="mt-5 border-l-4 border-[#b58b3f] pl-5 text-lg text-white/85">' + h(x) + '</p>'; }).join(''), 'max-w-4xl');
     },
     matricula: function (t) {
-      var f = t.f;
-      var inp = function (n, label, type, req, full) { return '<label class="' + (full ? 'full' : '') + '">' + h(label) + '<input name="' + n + '" type="' + (type || 'text') + '" ' + (req ? 'required' : '') + ' maxlength="160"></label>'; };
-      var sel = function (n, label, opts) { return '<label>' + h(label) + '<select name="' + n + '" required><option value="">' + h(t.choose) + '</option>' + opts.map(function (o) { return '<option>' + h(o) + '</option>'; }).join('') + '</select></label>'; };
-      var prog = '<label class="full">' + h(f.program) + '<select name="program" required><option value="">' + h(t.choose) + '</option>' + (courses || FALLBACK).map(function (c) { return '<option value="' + c.id + '"' + (String(c.id) === picked || (courses || FALLBACK).length === 1 ? ' selected' : '') + '>' + h(loc(c).title) + '</option>'; }).join('') + '</select></label>';
-      return sec('white', '<figure style="max-width:800px;margin:0 auto"><img src="upt-paraninfo.jpg" alt=""><figcaption>' + h(t.photoCap) + '</figcaption></figure>') +
-        sec('', '<div style="max-width:800px;margin:0 auto"><h2>' + h(t.formT) + '</h2><p>' + h(t.formP) + '</p><p class="warn">' + h(t.demo) + '</p><form id="enroll">' + prog + inp('full_name', f.name, 'text', 1, 1) + sel('gender', f.gender, t.genders) + sel('civil', f.civil, t.civils) + sel('work', f.work, t.works) + inp('email', f.email, 'email', 1) + inp('phone', f.phone, 'tel', 1) + inp('nat', f.nat, 'text', 1) + inp('dni', f.dni, 'text', 1) + inp('region', f.region, 'text', 1) + inp('address', f.address, 'text', 1, 1) +
-          '<div class="full"><button class="btn navy" id="send">' + h(t.send) + '</button><p id="err" style="color:#a11"></p></div></form><div id="done" class="ok" hidden>' + h(t.sent) + '<br><button class="btn" id="again">' + h(t.again) + '</button></div><p class="note">' + h(t.note) + '</p></div>') +
-        sec('dark', '<h2>' + h(t.projT) + '</h2><p>' + h(t.proj) + '</p><blockquote>' + h(t.q1) + '</blockquote><blockquote>' + h(t.q2) + '</blockquote>');
+      var f = t.f, lab = 'block text-sm font-semibold ';
+      var inp = function (n, label, type, full) { return '<label class="' + lab + (full ? 'sm:col-span-2' : '') + '">' + h(label) + '<input class="fld mt-1.5" name="' + n + '" type="' + (type || 'text') + '" required maxlength="160"></label>'; };
+      var sel = function (n, label, opts) { return '<label class="' + lab + '">' + h(label) + '<select class="fld mt-1.5" name="' + n + '" required><option value="">' + h(t.choose) + '</option>' + opts.map(function (o) { return '<option>' + h(o) + '</option>'; }).join('') + '</select></label>'; };
+      var cs = courses || FALLBACK;
+      var prog = '<label class="' + lab + 'sm:col-span-2">' + h(f.program) + '<select class="fld mt-1.5" name="program" required><option value="">' + h(t.choose) + '</option>' + cs.map(function (c) { return '<option value="' + c.id + '"' + (String(c.id) === picked || cs.length === 1 ? ' selected' : '') + '>' + h(loc(c).title) + '</option>'; }).join('') + '</select></label>';
+      return sec('', '<figure><img src="upt-paraninfo.jpg" alt="" class="w-full shadow-2xl"><figcaption class="mt-3 text-sm text-muted-foreground">' + h(t.photoCap) + '</figcaption></figure>', 'max-w-4xl') + phrases(t) +
+        sec('bg-white', head('', t.formT) + list([t.formP]) + '<p class="mt-5 rounded border border-[#d9b878] bg-[#fbf3df] px-4 py-3 text-sm font-semibold">' + h(t.demo) + '</p>' +
+          '<form id="enroll" class="mt-6 grid gap-5 border-t-4 border-[#b58b3f] bg-background p-6 shadow-xl sm:grid-cols-2 sm:p-8">' + prog + inp('full_name', f.name, 'text', 1) + sel('gender', f.gender, t.genders) + sel('civil', f.civil, t.civils) + sel('work', f.work, t.works) + inp('email', f.email, 'email') + inp('phone', f.phone, 'tel') + inp('nat', f.nat) + inp('dni', f.dni) + inp('region', f.region) + inp('address', f.address, 'text', 1) +
+          '<div class="sm:col-span-2"><button class="' + GOLD + ' w-full" id="send">' + h(t.send) + '</button><p id="err" class="mt-3 font-semibold text-red-700"></p></div></form>' +
+          '<div id="done" class="mt-6 border-t-4 border-[#3f7d5c] bg-background p-8 text-center shadow-xl" hidden><p class="font-heading text-2xl font-semibold text-primary">' + h(t.sent) + '</p><button class="' + NAVY + ' mt-5" id="again">' + h(t.again) + '</button></div><p class="mt-8 border-l-4 border-primary bg-background p-5">' + h(t.note) + '</p>', 'max-w-3xl') +
+        sec('bg-[#14202e] text-white', head('', t.projT, 1) + list([t.proj], 'text-white/80') + quoteBox(t.q1, 1) + quoteBox(t.q2, 1), 'max-w-4xl');
     },
     varios: function (t) {
-      return sec('', '<div class="two" style="align-items:start"><div class="card"><h3>' + h(t.misT) + '</h3><p>' + h(t.mis) + '</p></div><div class="card"><h3>' + h(t.visT) + '</h3><p>' + h(t.vis) + '</p></div></div>') +
-        sec('white', '<h2>' + h(t.valT) + '</h2><p>' + h(t.valI) + '</p><div class="cards">' + t.values.map(function (v) { return '<div class="card"><h3>' + h(v[0]) + '</h3><p>' + h(v[1]) + '</p></div>'; }).join('') + '</div><p style="margin-top:20px">' + h(t.valO) + '</p><blockquote>' + h(t.founderQ) + '</blockquote>') +
-        sec('', '<h2>' + h(t.partsT) + '</h2>' + list(t.partsI) + '<ol class="parts">' + t.parts.map(function (p) { return '<li>' + h(p) + '</li>'; }).join('') + '</ol>');
+      return sec('', '<div class="grid gap-7 lg:grid-cols-2">' + card(t.misT, t.mis) + card(t.visT, t.vis) + '</div>') + phrases(t) +
+        sec('bg-white', head('', t.valT) + list([t.valI]) + '<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">' + t.values.map(function (v) { return card(v[0], v[1]); }).join('') + '</div>' + list([t.valO]) + quoteBox(t.founderQ)) +
+        sec('', head('', t.partsT) + list(t.partsI) + '<ol class="mt-8 list-decimal space-y-4 pl-6 text-lg">' + t.parts.map(function (p) { return '<li>' + h(p) + '</li>'; }).join('') + '</ol>', 'max-w-4xl');
     }
   };
+  var L4 = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE' };
   function clock() {
-    var loc_ = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE' }[lang], n = new Date(), z = { timeZone: 'Europe/Madrid' };
-    var f = function (o) { return new Intl.DateTimeFormat(loc_, Object.assign({}, z, o)).format(n); };
-    $('#clock').textContent = f({ hour: '2-digit', minute: '2-digit' }) + ' · ' + f({ weekday: 'long' }) + ' · ' + f({ day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/[\/.]/g, '-');
+    var n = new Date(), f = function (o) { o.timeZone = 'Europe/Madrid'; return new Intl.DateTimeFormat(L4[lang], o).format(n); };
+    $('#clock').textContent = f({ hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    $('#date').textContent = f({ weekday: 'long' }) + ' · ' + f({ day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/[\/.]/g, '-');
   }
-  function quote() { var q = T[lang].quotes; $('#quote').textContent = q[qi % q.length]; }
+  function quote() {
+    var p = $('#quote'), q = T[lang].quotes; if (!p) return; p.textContent = q[qi % q.length];
+    document.querySelectorAll('.qdot').forEach(function (d, i) { var on = i === qi % q.length; d.classList.toggle('!bg-[#d2ae6a]', on); d.classList.toggle('!w-7', on); });
+  }
+  function solid() { $('#site-header').classList.toggle('solid', view() !== 'home' || window.scrollY > 40 || !$('#mobile-menu').classList.contains('hidden')); }
   function chrome() {
     var t = T[lang], v = view(); document.documentElement.lang = lang;
-    $('#nav').innerHTML = V.map(function (k, i) { return '<a href="#' + k + '" class="' + (k === v ? 'on' : '') + '">' + h(t.nav[i]) + '</a>'; }).join('');
-    $('#langs').innerHTML = Object.keys(LANGS).map(function (k) { return '<button data-lang="' + k + '" class="' + (k === lang ? 'on' : '') + '">' + LANGS[k] + '</button>'; }).join('');
-    $('#foot').innerHTML = '<img src="upt-globo.png" alt=""><p><b>UNIVERSIDAD PARA TODOS</b><br>' + h(t.c.motto) + '</p><p>© ' + new Date().getFullYear() + ' · ' + h(t.rights) + ' · <a href="panel.html">' + h(t.admin) + '</a></p>';
-    clock(); quote();
+    var links = function (cls, on) { return V.map(function (k, i) { return '<a href="#' + k + '" class="' + cls + (k === v ? on : '') + '">' + h(t.nav[i]) + '</a>'; }).join(''); };
+    $('#nav').innerHTML = links('hdr-link border-b-2 border-transparent pb-1 text-[1.05rem] font-semibold transition-colors', ' !border-[#b58b3f]');
+    $('#mnav').innerHTML = links('block border-b border-border/70 px-1 py-3.5 font-semibold text-foreground/90', ' !text-accent');
+    $('#cta').textContent = t.enrollBtn;
+    $('#langs').innerHTML = Object.keys(LANGS).map(function (k) { return '<button type="button" data-lang="' + k + '" title="' + LANGS[k] + '" aria-pressed="' + (k === lang) + '" class="lang-btn relative flex items-center gap-1.5 rounded-[3px] px-2 py-1 text-[11px] font-bold tracking-wide text-white/80 transition-colors hover:text-white aria-pressed:hover:text-[#14202e]"><span class="relative z-10">' + flag(k) + '</span><span class="relative z-10">' + k.toUpperCase() + '</span></button>'; }).join('');
+    $('#foot').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6"><img src="upt-globo.png" alt="" class="mx-auto h-20 w-20 rounded-full bg-white p-1"><p class="mt-4 font-heading text-xl font-semibold text-white">Universidad para Todos</p><p class="mt-1 text-sm text-[#d9b878]">' + h(t.c.motto) + '</p><p class="mt-6 border-t border-white/15 pt-6 text-sm text-white/60">© ' + new Date().getFullYear() + ' · ' + h(t.rights) + ' · <a class="underline" href="panel.html">' + h(t.admin) + '</a></p></div>';
+    clock();
+  }
+  function toast() {
+    var e = $('#lang-toast'); e.innerHTML = '<div class="flex items-center gap-3 rounded bg-[#14202e] px-5 py-3 text-white shadow-2xl ring-1 ring-white/15">' + flag(lang, 'h-6 w-9') + '<span class="font-heading text-lg font-semibold">' + LANGS[lang] + '</span></div>';
+    e.classList.remove('opacity-0'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.add('opacity-0'); }, 1400);
+    document.body.classList.remove('lang-swap'); void document.body.offsetWidth; document.body.classList.add('lang-swap');
+  }
+  function reveal() {
+    var io = new IntersectionObserver(function (a) { a.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); });
+    document.querySelectorAll('.reveal').forEach(function (e) { io.observe(e); });
   }
   function wa() {
     var n = String((cfg && cfg.whatsapp) || '').replace(/\D/g, ''); if (!n || $('#wa')) return;
@@ -72,7 +119,7 @@
     a.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:60;background:#1faa55;color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;text-decoration:none'; document.body.appendChild(a);
   }
   function render() {
-    chrome(); $('#view').innerHTML = PAGES[view()](T[lang]); wa();
+    chrome(); $('#view').className = view() === 'home' ? '' : 'pt-[7.25rem]'; $('#view').innerHTML = PAGES[view()](T[lang]); wa(); quote(); solid(); reveal();
     var form = $('#enroll'); if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var t = T[lang], fd = new FormData(form), btn = $('#send'); btn.disabled = true; btn.textContent = t.sending; $('#err').textContent = '';
@@ -86,13 +133,17 @@
     });
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-lang]'); if (b) { lang = b.dataset.lang; try { localStorage.setItem('upt_lang', lang); } catch (x) {} render(); return; }
+    var b = e.target.closest('[data-lang]'); if (b) { lang = b.dataset.lang; try { localStorage.setItem('upt_lang', lang); } catch (x) {} render(); toast(); return; }
+    var d = e.target.closest('[data-q]'); if (d) { qi = +d.dataset.q; quote(); return; }
+    if (e.target.closest('#burger')) { $('#mobile-menu').classList.toggle('hidden'); solid(); return; }
+    if (e.target.closest('#mnav a')) $('#mobile-menu').classList.add('hidden');
     var p = e.target.closest('[data-pick]'); if (p) picked = p.dataset.pick;
     var g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); $('#' + g.dataset.go).scrollIntoView(); }
   });
+  window.addEventListener('scroll', solid, { passive: true });
   window.addEventListener('hashchange', function () { render(); window.scrollTo({ top: 0, behavior: 'instant' }); });
-  setInterval(clock, 10000);
-  setInterval(function () { var q = $('#quote'); q.style.opacity = 0; setTimeout(function () { qi++; quote(); q.style.opacity = 1; }, 500); }, 6000);
+  setInterval(clock, 1000);
+  setInterval(function () { var q = $('#quote'); if (!q) return; q.style.opacity = 0; setTimeout(function () { qi++; quote(); if ($('#quote')) $('#quote').style.opacity = 1; }, 500); }, 6000);
   render();
   Promise.all([L.courses().catch(function () { return null; }), L.settings().catch(function () { return null; })]).then(function (r) {
     if (r[0]) courses = r[0].filter(function (c) { return c.published; }); cfg = r[1];
