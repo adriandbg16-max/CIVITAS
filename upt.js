@@ -38,27 +38,23 @@
     return '<section class="relative isolate overflow-hidden text-white"><div class="absolute inset-0 overflow-hidden bg-[#0f1c2a]" aria-hidden="true"><img src="' + h(poster) + '" alt="" class="animate-kenburns absolute inset-0 h-full w-full object-cover">' +
       (vid ? '<video class="absolute inset-0 h-full w-full object-cover" src="' + h(vid) + '" autoplay muted loop playsinline></video>' : '') +
       '<div class="absolute inset-0 bg-[#0f1c2a]/55"></div><div class="absolute inset-0 bg-gradient-to-r from-[#0f1c2a]/90 via-[#0f1c2a]/60 to-[#0f1c2a]/15"></div></div>' +
-      '<div class="relative mx-auto flex min-h-[94svh] max-w-7xl items-end px-4 pb-16 pt-44 sm:px-6"><div class="animate-heroin max-w-3xl"><p class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#e0c488]"><span class="h-px w-10 bg-[#e0c488]"></span>' + h(t.welcome) + '</p>' +
+      '<div class="relative mx-auto flex min-h-[34rem] lg:min-h-[calc(100svh-13rem)] max-w-7xl items-end px-4 pb-16 pt-14 sm:px-6"><div class="animate-heroin max-w-3xl"><p class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#e0c488]"><span class="h-px w-10 bg-[#e0c488]"></span>' + h(t.welcome) + '</p>' +
       '<h1 class="mt-6 text-balance text-[2.5rem] font-semibold leading-[1.08] sm:text-6xl lg:text-[4.2rem]">' + h(t.tagline) + '</h1><p class="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/85">' + h(t.intro) + '</p>' +
       '<div class="mt-9 flex flex-col gap-3 sm:flex-row"><a class="' + BTN + 'bg-white text-[#14202e] hover:bg-[#f1ead9]" href="#matricula">' + h(t.enrollBtn) + arrow + '</a><a class="' + BTN + 'border border-white/50 text-white hover:bg-white/10" href="#home" data-go="programas">' + h(t.progBtn) + '</a></div></div></div></section>';
-  }
-  function phrases(t) {
-    return '<section class="bg-primary text-primary-foreground"><div class="mx-auto max-w-5xl px-4 py-14 text-center sm:px-6"><div class="mx-auto mb-6 h-px w-12 bg-[#d2ae6a]"></div><div class="flex min-h-[7rem] items-center justify-center" aria-live="polite"><p id="quote" class="text-balance font-heading text-2xl font-medium italic leading-snug transition-all duration-500 sm:text-[2.2rem]"></p></div>' +
-      '<div class="mt-5 flex justify-center gap-2">' + t.quotes.map(function (q, i) { return '<button type="button" data-q="' + i + '" aria-label="' + (i + 1) + '" class="qdot h-2 w-2 rounded-full bg-white/30 transition-all"></button>'; }).join('') + '</div></div></section>';
   }
   var PAGES = {
     home: function (t) {
       var gal = (cfg && cfg.gallery && cfg.gallery.length) ? cfg.gallery : [1, 2, 3, 4, 5].map(function (i) { return 'upt-foto' + i + '.jpg'; });
-      return hero(t) + phrases(t) +
+      return hero(t) +
         sec('bg-white', '<div class="grid items-center gap-12 lg:grid-cols-2"><img src="upt-mesa.jpg" alt="" class="w-full shadow-2xl"><div><p class="text-lg leading-relaxed text-muted-foreground">' + h(t.caption) + '</p>' + t.marisol.map(function (q) { return quoteBox(q); }).join('') + '</div></div>') +
-        '<div id="programas" class="scroll-mt-28"></div>' + sec('', head(t.offerK, t.offerT) + list([t.offerS].concat(t.method)) + '<h3 class="mt-10 text-2xl font-semibold text-primary">' + h(t.progT) + '</h3>' + programs(t)) +
+        '<div id="programas" class="scroll-mt-48"></div>' + sec('', head(t.offerK, t.offerT) + list([t.offerS].concat(t.method)) + '<h3 class="mt-10 text-2xl font-semibold text-primary">' + h(t.progT) + '</h3>' + programs(t)) +
         sec('bg-[#14202e] text-white', head(t.founderK, 'Manuel Juan Estévez Gil', 1) + list([t.founder], 'text-white/80') + quoteBox(t.founderQ, 1), 'max-w-4xl') +
         sec('bg-white', '<div class="grid gap-14 lg:grid-cols-2"><div>' + head(t.socialK, t.socialT) + list(t.social) + '</div><div>' + head('Universidad para Todos', t.valuesT) + list([t.valuesP, t.creed]) + quoteBox(t.quotes[1]) + '</div></div>') +
         sec('', '<div class="grid grid-cols-2 gap-3 md:grid-cols-5">' + gal.slice(0, 5).map(function (u) { return '<img src="' + h(u) + '" alt="" class="h-44 w-full object-cover shadow-md">'; }).join('') + '</div>');
     },
     certificacion: function (t) {
       var c = t.c, mark = '<div class="mark">' + h(t.sample) + '</div>';
-      return sec('', head(t.certK, t.open) + list(t.lead) + '<a class="' + GOLD + ' mt-8" href="#matricula">' + h(t.enrollBtn) + arrow + '</a>') + phrases(t) +
+      return sec('', head(t.certK, t.open) + list(t.lead) + '<a class="' + GOLD + ' mt-8" href="#matricula">' + h(t.enrollBtn) + arrow + '</a>') +
         sec('bg-white', '<div class="grid items-start gap-12 lg:grid-cols-2">' + card(t.exT, t.ex) + '<div><h3 class="text-2xl font-semibold text-primary">' + h(t.howT) + '</h3><p class="mt-2 text-muted-foreground">' + h(t.how) + '</p><ol class="mt-6 space-y-3">' + t.steps.map(function (x, i) { return '<li class="flex items-start gap-4 border bg-background p-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">' + (i + 1) + '</span><span>' + h(x) + '</span></li>'; }).join('') + '</ol></div></div>') +
         sec('', '<h2 class="text-center text-3xl font-semibold text-primary">' + h(t.sampleT) + '</h2><div class="cert mt-8">' + mark + '<img src="upt-globo.png" alt=""><h3>UNIVERSIDAD PARA TODOS</h3><p><b>' + h(c.motto) + '</b></p><p class="who">' + h(c.who) + '</p><p class="big">' + h(c.certifies) + '</p><p class="big">' + h(c.name) + '</p><p>' + h(c.shown) + '</p><p class="big">' + h(c.course) + '</p><p>' + h(c.recog) + '</p><p><b>' + h(c.motto2) + '</b></p><div class="sign"><span>' + h(c.date) + ': __/__/____<br>' + h(c.reg) + ': ____</span><span>' + h(c.dir) + '</span></div></div>' +
           '<div class="carnet"><div>' + mark + '<img src="upt-globo.png" alt=""><b>' + h(c.certifies) + ' ' + h(c.name) + '</b><br>' + h(c.shown) + ' <b>' + h(c.course) + '</b></div><div>' + mark + '<img src="upt-globo.png" alt=""><b>' + h(c.motto2) + '</b><br>' + h(c.card) + '</div></div>') +
@@ -70,7 +66,7 @@
       var sel = function (n, label, opts) { return '<label class="' + lab + '">' + h(label) + '<select class="fld mt-1.5" name="' + n + '" required><option value="">' + h(t.choose) + '</option>' + opts.map(function (o) { return '<option>' + h(o) + '</option>'; }).join('') + '</select></label>'; };
       var cs = courses || FALLBACK;
       var prog = '<label class="' + lab + 'sm:col-span-2">' + h(f.program) + '<select class="fld mt-1.5" name="program" required><option value="">' + h(t.choose) + '</option>' + cs.map(function (c) { return '<option value="' + c.id + '"' + (String(c.id) === picked || cs.length === 1 ? ' selected' : '') + '>' + h(loc(c).title) + '</option>'; }).join('') + '</select></label>';
-      return sec('', '<figure><img src="upt-paraninfo.jpg" alt="" class="w-full shadow-2xl"><figcaption class="mt-3 text-sm text-muted-foreground">' + h(t.photoCap) + '</figcaption></figure>', 'max-w-4xl') + phrases(t) +
+      return sec('', '<figure><img src="upt-paraninfo.jpg" alt="" class="w-full shadow-2xl"><figcaption class="mt-3 text-sm text-muted-foreground">' + h(t.photoCap) + '</figcaption></figure>', 'max-w-4xl') +
         sec('bg-white', head('', t.formT) + list([t.formP]) + '<p class="mt-5 rounded border border-[#d9b878] bg-[#fbf3df] px-4 py-3 text-sm font-semibold">' + h(t.demo) + '</p>' +
           '<form id="enroll" class="mt-6 grid gap-5 border-t-4 border-[#b58b3f] bg-background p-6 shadow-xl sm:grid-cols-2 sm:p-8">' + prog + inp('full_name', f.name, 'text', 1) + sel('gender', f.gender, t.genders) + sel('civil', f.civil, t.civils) + sel('work', f.work, t.works) + inp('email', f.email, 'email') + inp('phone', f.phone, 'tel') + inp('nat', f.nat) + inp('dni', f.dni) + inp('region', f.region) + inp('address', f.address, 'text', 1) +
           '<div class="sm:col-span-2"><button class="' + GOLD + ' w-full" id="send">' + h(t.send) + '</button><p id="err" class="mt-3 font-semibold text-red-700"></p></div></form>' +
@@ -78,7 +74,7 @@
         sec('bg-[#14202e] text-white', head('', t.projT, 1) + list([t.proj], 'text-white/80') + quoteBox(t.q1, 1) + quoteBox(t.q2, 1), 'max-w-4xl');
     },
     varios: function (t) {
-      return sec('', '<div class="grid gap-7 lg:grid-cols-2">' + card(t.misT, t.mis) + card(t.visT, t.vis) + '</div>') + phrases(t) +
+      return sec('', '<div class="grid gap-7 lg:grid-cols-2">' + card(t.misT, t.mis) + card(t.visT, t.vis) + '</div>') +
         sec('bg-white', head('', t.valT) + list([t.valI]) + '<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">' + t.values.map(function (v) { return card(v[0], v[1]); }).join('') + '</div>' + list([t.valO]) + quoteBox(t.founderQ)) +
         sec('', head('', t.partsT) + list(t.partsI) + '<ol class="mt-8 list-decimal space-y-4 pl-6 text-lg">' + t.parts.map(function (p) { return '<li>' + h(p) + '</li>'; }).join('') + '</ol>', 'max-w-4xl');
     }
@@ -91,9 +87,10 @@
   }
   function quote() {
     var p = $('#quote'), q = T[lang].quotes; if (!p) return; p.textContent = q[qi % q.length];
-    document.querySelectorAll('.qdot').forEach(function (d, i) { var on = i === qi % q.length; d.classList.toggle('!bg-[#d2ae6a]', on); d.classList.toggle('!w-7', on); });
   }
-  function solid() { $('#site-header').classList.toggle('solid', view() !== 'home' || window.scrollY > 40 || !$('#mobile-menu').classList.contains('hidden')); }
+  function solid() { var s = $('#site-header').classList; if (window.scrollY > 120) s.add('small'); else if (window.scrollY < 20) s.remove('small'); }
+  /* El contenido empieza justo debajo de la cabecera (solo se mide con la cabecera grande). */
+  function fit() { if (!$('#site-header').classList.contains('small') && $('#mobile-menu').classList.contains('hidden')) $('#view').style.paddingTop = $('#site-header').offsetHeight + 'px'; }
   function chrome() {
     var t = T[lang], v = view(); document.documentElement.lang = lang;
     var links = function (cls, on) { return V.map(function (k, i) { return '<a href="#' + k + '" class="' + cls + (k === v ? on : '') + '">' + h(t.nav[i]) + '</a>'; }).join(''); };
@@ -101,7 +98,7 @@
     $('#mnav').innerHTML = links('block border-b border-border/70 px-1 py-3.5 font-semibold text-foreground/90', ' !text-accent');
     $('#cta').textContent = t.enrollBtn;
     $('#langs').innerHTML = Object.keys(LANGS).map(function (k) { return '<button type="button" data-lang="' + k + '" title="' + LANGS[k] + '" aria-pressed="' + (k === lang) + '" class="lang-btn relative flex items-center gap-1.5 rounded-[3px] px-2 py-1 text-[11px] font-bold tracking-wide text-white/80 transition-colors hover:text-white aria-pressed:hover:text-[#14202e]"><span class="relative z-10">' + flag(k) + '</span><span class="relative z-10">' + k.toUpperCase() + '</span></button>'; }).join('');
-    $('#foot').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6"><img src="upt-globo.png" alt="" class="mx-auto h-20 w-20 rounded-full bg-white p-1"><p class="mt-4 font-heading text-xl font-semibold text-white">Universidad para Todos</p><p class="mt-1 text-sm text-[#d9b878]">' + h(t.c.motto) + '</p><p class="mt-6 border-t border-white/15 pt-6 text-sm text-white/60">© ' + new Date().getFullYear() + ' · ' + h(t.rights) + ' · <a class="underline" href="panel.html">' + h(t.admin) + '</a></p></div>';
+    $('#foot').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6"><img src="upt-logo.png" alt="Universidad para Todos" class="mx-auto w-44 rounded bg-white p-3"><p class="mt-1 text-sm text-[#d9b878]">' + h(t.c.motto) + '</p><p class="mt-6 border-t border-white/15 pt-6 text-sm text-white/60">© ' + new Date().getFullYear() + ' · ' + h(t.rights) + ' · <a class="underline" href="panel.html">' + h(t.admin) + '</a></p></div>';
     clock();
   }
   function toast() {
@@ -119,7 +116,7 @@
     a.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:60;background:#1faa55;color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;text-decoration:none'; document.body.appendChild(a);
   }
   function render() {
-    chrome(); $('#view').className = view() === 'home' ? '' : 'pt-[7.25rem]'; $('#view').innerHTML = PAGES[view()](T[lang]); wa(); quote(); solid(); reveal();
+    chrome(); $('#view').innerHTML = PAGES[view()](T[lang]); wa(); quote(); solid(); fit(); reveal();
     var form = $('#enroll'); if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var t = T[lang], fd = new FormData(form), btn = $('#send'); btn.disabled = true; btn.textContent = t.sending; $('#err').textContent = '';
@@ -134,13 +131,13 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-lang]'); if (b) { lang = b.dataset.lang; try { localStorage.setItem('upt_lang', lang); } catch (x) {} render(); toast(); return; }
-    var d = e.target.closest('[data-q]'); if (d) { qi = +d.dataset.q; quote(); return; }
-    if (e.target.closest('#burger')) { $('#mobile-menu').classList.toggle('hidden'); solid(); return; }
+    if (e.target.closest('#burger')) { $('#mobile-menu').classList.toggle('hidden'); return; }
     if (e.target.closest('#mnav a')) $('#mobile-menu').classList.add('hidden');
     var p = e.target.closest('[data-pick]'); if (p) picked = p.dataset.pick;
     var g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); $('#' + g.dataset.go).scrollIntoView(); }
   });
   window.addEventListener('scroll', solid, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe($('#site-header'));
   window.addEventListener('hashchange', function () { render(); window.scrollTo({ top: 0, behavior: 'instant' }); });
   setInterval(clock, 1000);
   setInterval(function () { var q = $('#quote'); if (!q) return; q.style.opacity = 0; setTimeout(function () { qi++; quote(); if ($('#quote')) $('#quote').style.opacity = 1; }, 500); }, 6000);
