@@ -56,6 +56,7 @@
       $$('[data-act]', v).forEach((b) => b.onclick = () => act(b.dataset.act, +b.dataset.id));
     };
     const card = (i) => {
+      const m = /\s*\[\[([^\]]+)\]\]/.exec(i.comments || ''), note = (i.comments || '').replace(m ? m[0] : '', '');
       const [sl, sc] = ST[i.status] || ST.pending;
       const subj = encodeURIComponent('Su matrícula: ' + i.course_title);
       const body = encodeURIComponent(i.status === 'accepted' ? `Hola ${i.full_name},\n\nLe confirmamos su plaza en «${i.course_title}»${i.session_date ? ' (' + fmtDate(i.session_date) + ')' : ''}.\n\nUn saludo.` : `Hola ${i.full_name},\n\nSobre su solicitud en «${i.course_title}»: lamentablemente no hemos podido darle plaza esta vez.\n\nUn saludo.`);
@@ -67,8 +68,10 @@
           <div><dt>Provincia y país</dt><dd>${h(i.city)}${i.age ? ' · ' + h(i.age) + ' años' : ''}</dd></div>
           <div><dt>Modalidad</dt><dd>${i.modality === 'presencial' ? 'Presencial' : 'Virtual'}${i.session_date ? ' · ' + fmtDate(i.session_date) : ''}</dd></div>
           <div><dt>Recibida</dt><dd>${fmtDate(i.date)}</dd></div>
+          ${i.sec ? `<div><dt>DNI o pasaporte</dt><dd>${h(i.sec.dni)}</dd></div><div><dt>Domicilio</dt><dd>${h(i.sec.address)}</dd></div>` : ''}
         </dl>
-        ${i.comments ? `<p class="civ-note">“${h(i.comments)}”</p>` : ''}
+        ${m && !i.sec ? `<button class="civ-btn ghost" data-act="sec" data-id="${i.id}">🔒 Ver DNI y domicilio</button>` : ''}
+        ${note ? `<p class="civ-note">“${h(note)}”</p>` : ''}
         <div class="civ-actions">
           ${i.status !== 'accepted' ? `<button class="civ-btn ok" data-act="accepted" data-id="${i.id}">✔ Aceptar</button>` : ''}
           ${i.status !== 'rejected' ? `<button class="civ-btn no" data-act="rejected" data-id="${i.id}">✖ Rechazar</button>` : ''}
@@ -79,6 +82,13 @@
     const act = async (a, id) => {
       const it = items.find((x) => x.id === id);
       try {
+        if (a === 'sec') {
+          if (!window.UPTSEC.unlocked()) {
+            const pass = prompt('Escriba la clave para ver el DNI y el domicilio:'); if (!pass) return;
+            try { await window.UPTSEC.unlock(pass.trim()); } catch (e) { toast('La clave no es correcta', true); return; }
+          }
+          it.sec = await window.UPTSEC.open(/\[\[([^\]]+)\]\]/.exec(it.comments)[1]); draw(); return;
+        }
         if (a === 'delete') { if (!confirm(`¿Borrar la solicitud de ${it.full_name}? No se puede deshacer.`)) return; await api('enrollment_delete', { id }); items = items.filter((x) => x.id !== id); toast('Solicitud borrada'); }
         else { await api('enrollment_status', { id, status: a }); it.status = a; toast(a === 'accepted' ? 'Matrícula aceptada' : a === 'rejected' ? 'Matrícula rechazada' : 'Vuelve a pendiente'); }
         pending = items.filter((x) => x.status === 'pending').length; shell(); const nv = $('#civ-view'); draw.v = nv; v = nv; draw();

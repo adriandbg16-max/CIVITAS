@@ -55,8 +55,8 @@
     },
     certificacion: function (t) {
       var c = t.c, mark = '<div class="mark">' + h(t.sample) + '</div>';
-      var cert = '<div class="cert">' + mark + '<div class="in"><h3>UNIVERSIDAD PARA TODOS</h3><p><b>' + h(c.motto) + '</b></p><p class="who">' + h(c.who) + '</p><p class="big">' + h(c.certifies) + '</p><p class="big">' + h(c.name) + '</p><p>' + h(c.shown) + '</p><p class="big">' + h(c.course) + '</p><p>' + h(c.recog) + '</p><p><b>' + h(c.motto2) + '</b></p></div><div class="sign"><span>' + h(c.date) + ': __/__/____<br>' + h(c.reg) + ': ____</span><img src="upt-sello.png" alt=""><span>' + h(c.dir) + '</span></div></div>';
-      var carnet = '<div class="carnet"><div class="k1">' + mark + '<div class="in">' + h(c.short) + '<br><b>' + h(c.certifies) + '</b><br><b>' + h(c.name) + '</b><br>' + h(c.shown) + '<br><b>' + h(c.course) + '</b><br>' + h(c.recog) + '</div></div><div class="k2">' + mark + '<div class="in"><b>' + h(c.motto2) + '</b><br>' + h(c.card) + '<br>' + h(c.reg) + ': ____ · ' + h(c.date) + ': __/__/____<br>' + h(c.dir) + '</div></div></div>';
+      var cert = '<div class="cert">' + mark + '<div class="in"><h3>UNIVERSIDAD PARA TODOS</h3><p><b>' + h(c.motto) + '</b></p><p class="who">' + h(c.who) + '</p><p class="big">' + h(c.certifies) + '</p><p class="big">' + h(c.name) + '</p><p>' + h(c.shown) + '</p><p class="big">' + h(c.course) + '</p><p>' + h(c.recog) + '</p><p><b>' + h(c.motto2) + '</b></p></div><div class="sign"><span>' + h(c.date) + ': __/__/____<br>' + h(c.reg) + ': ____</span><img src="upt-sello.png" alt=""><span class="firma"><img src="upt-firma.png" alt="">' + h(c.dir) + '</span></div></div>';
+      var carnet = '<div class="carnet"><div class="k1">' + mark + '<div class="in">' + h(c.short) + '<br><b>' + h(c.certifies) + '</b><br><b>' + h(c.name) + '</b><br>' + h(c.shown) + '<br><b>' + h(c.course) + '</b><br>' + h(c.recog) + '</div></div><div class="k2">' + mark + '<div class="in"><b>' + h(c.motto2) + '</b><br>' + h(c.card) + '<br>' + h(c.reg) + ': ____ · ' + h(c.date) + ': __/__/____<br><img class="firma" src="upt-firma.png" alt="">' + h(c.dir) + '</div></div></div>';
       var gal = (cfg && cfg.gallery && cfg.gallery.length) ? cfg.gallery : [1, 2, 3, 4, 5].map(function (i) { return 'upt-foto' + i + '-hd.jpg'; });
       return sec('', '<p class="mb-10 text-balance text-center font-heading text-3xl font-semibold italic text-primary">' + h(t.quotes[2]) + '</p>' + head(t.certK, t.open) + list(t.lead) + '<a class="' + GOLD + ' mt-8" href="#matricula">' + h(t.enrollBtn) + arrow + '</a>') +
         sec('bg-white', '<div class="grid items-start gap-12 lg:grid-cols-2">' + card(t.exT, t.ex) + '<div><h3 class="text-2xl font-semibold text-primary">' + h(t.howT) + '</h3><p class="mt-2 text-muted-foreground">' + h(t.how) + '</p><ol class="mt-6 space-y-3">' + t.steps.map(function (x, i) { return '<li class="flex items-start gap-4 border bg-background p-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">' + (i + 1) + '</span><span>' + h(x) + '</span></li>'; }).join('') + '</ol></div></div>') +
@@ -125,10 +125,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var t = T[lang], fd = new FormData(form), btn = $('#send'); btn.disabled = true; btn.textContent = t.sending; $('#err').textContent = '';
       var c = (courses || FALLBACK).filter(function (x) { return String(x.id) === fd.get('program'); })[0];
-      /* DNI y domicilio no se envían: la base de datos de la demostración es pública. */
-      L.req('POST', 'DemoEnrollment', '', { full_name: fd.get('full_name'), email: fd.get('email'), phone: fd.get('phone'), city: fd.get('region'), age: '',
-        comments: ['Género: ' + fd.get('gender'), 'Estado civil: ' + fd.get('civil'), 'Situación laboral: ' + fd.get('work'), 'Nacionalidad: ' + fd.get('nat')].join(' · '),
-        course_title: c ? c.title : '', modality: 'virtual', session_date: '', language: lang, status: 'pending' })
+      /* DNI y domicilio viajan cifrados: la base de datos de la demostración se puede leer desde fuera. */
+      window.UPTSEC.seal({ dni: fd.get('dni'), address: fd.get('address') }).then(function (sealed) { return L.req('POST', 'DemoEnrollment', '', { full_name: fd.get('full_name'), email: fd.get('email'), phone: fd.get('phone'), city: fd.get('region'), age: '',
+        comments: ['Género: ' + fd.get('gender'), 'Estado civil: ' + fd.get('civil'), 'Situación laboral: ' + fd.get('work'), 'Nacionalidad: ' + fd.get('nat')].join(' · ') + ' [[' + sealed + ']]',
+        course_title: c ? c.title : '', modality: 'virtual', session_date: '', language: lang, status: 'pending' }); })
         .then(function () { form.hidden = true; $('#done').hidden = false; $('#again').onclick = render; })
         .catch(function () { $('#err').textContent = t.error; btn.disabled = false; btn.textContent = t.send; });
     });
