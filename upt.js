@@ -7,7 +7,7 @@
   var h = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var view = function () { var v = location.hash.slice(1); return V.indexOf(v) < 0 ? 'home' : v; };
   /* Programa de ejemplo por si la base de datos no responde. */
-  var FALLBACK = [{ id: 1, published: true, virtual: true, title: 'Docente Cívico', summary: 'Programa de Inteligencia Cívica.', duration: '300 horas · 3 meses', level: 'EGB o equivalente', image: 'upt-foto3.jpg', tr: {} }];
+  var FALLBACK = [{ id: 1, published: true, virtual: true, title: 'Docente Cívico', summary: 'Programa de Inteligencia Cívica.', duration: '300 horas · 3 meses', level: 'EGB o equivalente', image: 'upt-foto3-hd.jpg', tr: {} }];
   function loc(c) { var t = (c.tr && c.tr[lang]) || {}; return { title: t.title || c.title, summary: t.summary || c.summary, description: t.description || c.description, duration: t.duration || c.duration, level: t.level || c.level }; }
   var list = function (a, cls) { return a.map(function (x) { return '<p class="mt-4 text-lg leading-relaxed ' + (cls || 'text-muted-foreground') + '">' + h(x) + '</p>'; }).join(''); };
   var sec = function (cls, inner, w) { return '<section class="py-16 sm:py-24 ' + cls + '"><div class="reveal mx-auto px-4 sm:px-6 ' + (w || 'max-w-7xl') + '">' + inner + '</div></section>'; };
@@ -45,7 +45,7 @@
   function note(t) { var p = window.UPT_PAGO || {}, n = t.note; if (p.importe) n = n.replace('XXX €', p.importe); if (p.iban) n = n.replace(/\(IBAN[^)]*\)/, '(IBAN ' + p.iban + ')'); return n; }
   var PAGES = {
     home: function (t) {
-      var gal = (cfg && cfg.gallery && cfg.gallery.length) ? cfg.gallery : [1, 2, 3, 4, 5].map(function (i) { return 'upt-foto' + i + '.jpg'; });
+      var gal = (cfg && cfg.gallery && cfg.gallery.length) ? cfg.gallery : [1, 2, 3, 4, 5].map(function (i) { return 'upt-foto' + i + '-hd.jpg'; });
       return hero(t) +
         sec('bg-white', '<div class="grid items-center gap-12 lg:grid-cols-2"><img src="upt-mesa.jpg" alt="" class="w-full shadow-2xl"><div><p class="text-lg leading-relaxed text-muted-foreground">' + h(t.caption) + '</p>' + t.marisol.map(function (q) { return quoteBox(q); }).join('') + '</div></div>') +
         '<div id="programas" class="scroll-mt-48"></div>' + sec('', head(t.offerK, t.offerT) + list([t.offerS].concat(t.method)) + '<h3 class="mt-10 text-2xl font-semibold text-primary">' + h(t.progT) + '</h3>' + programs(t)) +
@@ -57,7 +57,7 @@
       var c = t.c, mark = '<div class="mark">' + h(t.sample) + '</div>';
       var cert = '<div class="cert">' + mark + '<div class="in"><h3>UNIVERSIDAD PARA TODOS</h3><p><b>' + h(c.motto) + '</b></p><p class="who">' + h(c.who) + '</p><p class="big">' + h(c.certifies) + '</p><p class="big">' + h(c.name) + '</p><p>' + h(c.shown) + '</p><p class="big">' + h(c.course) + '</p><p>' + h(c.recog) + '</p><p><b>' + h(c.motto2) + '</b></p></div><div class="sign"><span>' + h(c.date) + ': __/__/____<br>' + h(c.reg) + ': ____</span><img src="upt-sello.png" alt=""><span>' + h(c.dir) + '</span></div></div>';
       var carnet = '<div class="carnet"><div class="k1">' + mark + '<div class="in">' + h(c.short) + '<br><b>' + h(c.certifies) + '</b><br><b>' + h(c.name) + '</b><br>' + h(c.shown) + '<br><b>' + h(c.course) + '</b><br>' + h(c.recog) + '</div></div><div class="k2">' + mark + '<div class="in"><b>' + h(c.motto2) + '</b><br>' + h(c.card) + '<br>' + h(c.reg) + ': ____ · ' + h(c.date) + ': __/__/____<br>' + h(c.dir) + '</div></div></div>';
-      var gal = (cfg && cfg.gallery && cfg.gallery.length) ? cfg.gallery : [1, 2, 3, 4, 5].map(function (i) { return 'upt-foto' + i + '.jpg'; });
+      var gal = (cfg && cfg.gallery && cfg.gallery.length) ? cfg.gallery : [1, 2, 3, 4, 5].map(function (i) { return 'upt-foto' + i + '-hd.jpg'; });
       return sec('', '<p class="mb-10 text-balance text-center font-heading text-3xl font-semibold italic text-primary">' + h(t.quotes[2]) + '</p>' + head(t.certK, t.open) + list(t.lead) + '<a class="' + GOLD + ' mt-8" href="#matricula">' + h(t.enrollBtn) + arrow + '</a>') +
         sec('bg-white', '<div class="grid items-start gap-12 lg:grid-cols-2">' + card(t.exT, t.ex) + '<div><h3 class="text-2xl font-semibold text-primary">' + h(t.howT) + '</h3><p class="mt-2 text-muted-foreground">' + h(t.how) + '</p><ol class="mt-6 space-y-3">' + t.steps.map(function (x, i) { return '<li class="flex items-start gap-4 border bg-background p-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">' + (i + 1) + '</span><span>' + h(x) + '</span></li>'; }).join('') + '</ol></div></div>') +
         sec('', '<h2 class="mb-8 text-center text-3xl font-semibold text-primary">' + h(t.sampleT) + '</h2>' + cert + carnet) +
