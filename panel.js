@@ -64,7 +64,7 @@
         <dl class="civ-data">
           <div><dt>Correo</dt><dd><a href="mailto:${h(i.email)}">${h(i.email)}</a></dd></div>
           <div><dt>Teléfono</dt><dd><a href="tel:${h(i.phone)}">${h(i.phone)}</a></dd></div>
-          <div><dt>Ciudad y edad</dt><dd>${h(i.city)} · ${h(i.age)} años</dd></div>
+          <div><dt>Provincia y país</dt><dd>${h(i.city)}${i.age ? ' · ' + h(i.age) + ' años' : ''}</dd></div>
           <div><dt>Modalidad</dt><dd>${i.modality === 'presencial' ? 'Presencial' : 'Virtual'}${i.session_date ? ' · ' + fmtDate(i.session_date) : ''}</dd></div>
           <div><dt>Recibida</dt><dd>${fmtDate(i.date)}</dd></div>
         </dl>
@@ -88,7 +88,7 @@
   }
 
   /* ───────── Cursos ───────── */
-  const blank = () => ({ id: 0, title: '', summary: '', description: '', duration: '', level: '', image: '', image_id: 0, virtual: true, presencial: false, sessions: [], tr: { fr: {}, en: {}, it: {} }, published: true });
+  const blank = () => ({ id: 0, title: '', summary: '', description: '', duration: '', level: '', image: '', image_id: 0, virtual: true, presencial: false, sessions: [], tr: { fr: {}, en: {}, de: {} }, published: true });
   async function cursos(v) {
     v.innerHTML = '<p class="civ-load">Cargando…</p>';
     let items; try { items = (await api('courses')).items; } catch (e) { v.innerHTML = `<p class="civ-empty">${h(e.message)}</p>`; return; }
@@ -115,9 +115,9 @@
   }
 
   function editor(c, done) {
-    c = JSON.parse(JSON.stringify(c)); c.tr = c.tr && c.tr.fr ? c.tr : { fr: {}, en: {}, it: {} };
+    c = JSON.parse(JSON.stringify(c)); c.tr = c.tr && c.tr.fr ? c.tr : { fr: {}, en: {}, de: {} };
     const ov = document.createElement('div'); ov.className = 'civ-overlay'; document.body.appendChild(ov);
-    const LN = { fr: 'Français', en: 'English', it: 'Italiano' };
+    const LN = { fr: 'Français', en: 'English', de: 'Deutsch' };
     let lang = 'fr', showLang = false;
     const draw = () => {
       ov.innerHTML = `<div class="civ-modal" role="dialog"><div class="civ-modal-h"><h2>${c.id ? 'Editar curso' : 'Nuevo curso'}</h2><button class="civ-x" id="x" aria-label="Cerrar">✕</button></div>
@@ -134,7 +134,7 @@
           ${c.presencial ? `<div class="civ-sessions">${c.sessions.map((s, k) => `<div class="civ-srow"><input type="date" data-sd="${k}" value="${h(s.date)}"><input data-sp="${k}" placeholder="Ciudad o lugar" value="${h(s.place)}"><button type="button" class="civ-x sm" data-sx="${k}" aria-label="Quitar">✕</button></div>`).join('')}<button type="button" class="civ-btn ghost" id="f-addses">＋ Añadir fecha</button></div>` : ''}
         </fieldset>
         <label class="civ-check big"><input type="checkbox" id="f-published" ${c.published ? 'checked' : ''}> <span>Visible en la web</span></label>
-        <div class="civ-langs"><button type="button" class="civ-link" id="f-langs">${showLang ? '▾' : '▸'} Otros idiomas (francés, inglés, italiano)</button>
+        <div class="civ-langs"><button type="button" class="civ-link" id="f-langs">${showLang ? '▾' : '▸'} Otros idiomas (francés, inglés, alemán)</button>
           ${showLang ? `<div class="civ-langbox"><p class="civ-small">Si deja un idioma vacío, la web enseñará el español. Puede escribirlo a mano o usar la traducción automática.</p>
             <div class="civ-chips">${Object.keys(LN).map((l) => `<button type="button" data-l="${l}" class="${l === lang ? 'on' : ''}">${LN[l]}</button>`).join('')}</div>
             ${['title:Título', 'summary:Resumen', 'description:Descripción', 'duration:Duración', 'level:Para quién'].map((x) => { const [f, lb] = x.split(':'); const val = h((c.tr[lang] || {})[f] || ''); return `<label>${lb}${f === 'description' ? `<textarea data-tr="${f}" rows="4">${val}</textarea>` : `<input data-tr="${f}" value="${val}">`}</label>`; }).join('')}
@@ -187,7 +187,7 @@
         <div class="civ-actions"><button class="civ-btn" id="a-gal">＋ Añadir fotos</button></div></section>
       <section class="civ-card"><h3>💬 WhatsApp</h3><p class="civ-small">Número con prefijo de país, sin «+» ni espacios (ejemplo: 34600123456). Si lo deja vacío, el botón verde no aparece en la web.</p>
         <input id="a-wa" inputmode="numeric" placeholder="34600123456" value="${h(s.whatsapp)}" class="civ-in"></section>
-      <section class="civ-card"><h3>🌍 Traducción automática <small>(opcional)</small></h3><p class="civ-small">Para que los cursos nuevos se traduzcan solos a francés, inglés e italiano, pegue aquí la clave del servicio de traducción. Si no la pone, los textos en otros idiomas se escriben a mano.</p>
+      <section class="civ-card"><h3>🌍 Traducción automática <small>(opcional)</small></h3><p class="civ-small">Para que los cursos nuevos se traduzcan solos a francés, inglés y alemán, pegue aquí la clave del servicio de traducción. Si no la pone, los textos en otros idiomas se escriben a mano.</p>
         <input id="a-key" type="password" autocomplete="off" placeholder="${s.has_key ? '•••••••• (ya guardada)' : 'Pegar clave'}" class="civ-in">${s.has_key ? ' <label class="civ-check"><input type="checkbox" id="a-clear"> <span>Quitar la clave guardada</span></label>' : ''}</section>
       <div class="civ-sticky"><button class="civ-btn big" id="a-save">Guardar cambios</button></div>`;
       $('#a-video', v).onclick = async () => { read(); const m = await pickMedia({ title: 'Vídeo de la portada', type: 'video' }); s.hero_video = m.url; draw(); };
@@ -210,7 +210,7 @@
       <h3>📥 Matrículas</h3><ol>${step(1, 'Mire las pendientes', 'Cada vez que alguien se matricula en la web aparece aquí, en «Pendientes». El número naranja de la pestaña dice cuántas hay.')}${step(2, 'Pulse Aceptar o Rechazar', 'Verde para dar la plaza, rojo para no darla. Se puede cambiar de opinión con «Volver a pendiente».')}${step(3, 'Avise a la persona', 'La web no envía correos. Pulse «Avisar por correo» y se abre su correo con el mensaje ya escrito.')}</ol>
       <h3>📚 Cursos</h3><ol>${step(1, 'Nuevo curso', 'Escriba el título, un resumen y la descripción. Elija una foto.')}${step(2, 'Elija cómo se imparte', '<b>Virtual</b> está siempre abierto. <b>Presencial</b> necesita fechas: pulse «Añadir fecha» y escriba el día y la ciudad.')}${step(3, 'Guarde', 'Pulse «Guardar curso». Aparece en la web al momento.')}${step(4, 'Editar, ocultar o borrar', '«Ocultar» quita el curso de la web pero no lo borra; «Borrar» lo elimina para siempre.')}</ol>
       <h3>🖼️ Portada y ajustes</h3><ol>${step(1, 'Vídeo y fotos', 'Cambie el vídeo de la portada, la foto de fondo y las fotos de «Quiénes somos».')}${step(2, 'WhatsApp', 'Escriba el número con prefijo (34600123456) y aparecerá un botón verde en la web.')}${step(3, 'Guardar', 'Al terminar pulse siempre «Guardar cambios».')}</ol>
-      <h3>🌍 Idiomas</h3><p>La web está en español, francés, inglés e italiano. Los textos fijos ya están traducidos. En cada curso, «Otros idiomas» permite escribir su traducción; si queda vacío, se enseña en español.</p>
+      <h3>🌍 Idiomas</h3><p>La web está en español, francés, inglés y alemán. Los textos fijos ya están traducidos. En cada curso, «Otros idiomas» permite escribir su traducción; si queda vacío, se enseña en español.</p>
       <h3>🔒 Entrar y salir</h3><p>Para entrar: dirección de su web seguida de <b>/wp-login.php</b>. Para salir, pulse «Salir» arriba a la derecha. Cambie la contraseña si cree que otra persona la conoce.</p>
     </div>`;
   }
