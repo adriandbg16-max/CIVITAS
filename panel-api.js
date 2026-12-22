@@ -25,9 +25,9 @@
         var cur = await L.settings(), data = { hero_video: d.hero_video || '', hero_poster: d.hero_poster || '', gallery: d.gallery || [], whatsapp: String(d.whatsapp || '').replace(/\D/g, '') };
         if (cur && cur._rid) await L.req('PUT', 'DemoSettings', cur._rid, { data: data }); else await L.req('POST', 'DemoSettings', '', { data: data });
         return ok(); }
-      case 'translate': return bad('La traducción automática no está activa en la demostración.');
+      case 'translate': return bad('La traducción automática no está activa.');
     }
-    return bad('Acción no disponible en la demostración.');
+    return bad('Acción no disponible.');
   }
   window.fetch = function (u, o) {
     var f = o && o.body, op = f.get('op'), d = {}; try { d = JSON.parse(f.get('data') || '{}'); } catch (e) {}
@@ -40,7 +40,7 @@
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.78)); }; img.onerror = function () { res(''); }; img.src = u; }); }
   window.wp = { media: function (o) { var h = {}; return { on: function (e, f) { h[e] = f; }, state: function () { return { get: function () { return { toJSON: function () { return h.sel; } }; } }; },
     open: function () {
-      if (o.library && o.library.type === 'video') { alert('En la demostración no se pueden subir vídeos. En la web real, sí.'); return; }
+      if (o.library && o.library.type === 'video') { alert('Ahora mismo no se pueden subir vídeos.'); return; }
       var i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = !!o.multiple;
       i.onchange = async function () { var out = []; for (var n = 0; n < i.files.length; n++) { var u = await shrink(i.files[n]); if (u) out.push({ id: Date.now() + n, url: u, sizes: { large: { url: u } } }); } if (out.length) { h.sel = out; h.select(); } };
       i.click(); } }; } };
