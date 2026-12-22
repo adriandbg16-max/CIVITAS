@@ -34,7 +34,7 @@
       '<div class="border-2 border-dashed border-[#b58b3f]/60 bg-white/60 p-6 md:col-span-1 lg:col-span-2">' + new Array(11).join('<i class="block h-8 border-b border-border"></i>') + '</div></div>';
   }
   function hero(t) {
-    var vid = cfg && cfg.hero_video !== undefined ? cfg.hero_video : '', poster = (cfg && cfg.hero_poster) || 'upt-paraninfo.jpg';
+    var vid = cfg && cfg.hero_video !== undefined ? cfg.hero_video : 'portada-calle.mp4', poster = (cfg && cfg.hero_poster) || 'portada.jpg';
     return '<section class="relative isolate overflow-hidden text-white"><div class="absolute inset-0 overflow-hidden bg-[#0f1c2a]" aria-hidden="true"><img src="' + h(poster) + '" alt="" class="animate-kenburns absolute inset-0 h-full w-full object-cover">' +
       (vid ? '<video class="absolute inset-0 h-full w-full object-cover" src="' + h(vid) + '" autoplay muted loop playsinline></video>' : '') +
       '<div class="absolute inset-0 bg-[#0f1c2a]/55"></div><div class="absolute inset-0 bg-gradient-to-r from-[#0f1c2a]/90 via-[#0f1c2a]/60 to-[#0f1c2a]/15"></div></div>' +
