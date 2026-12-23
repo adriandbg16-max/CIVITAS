@@ -1,0 +1,9 @@
+{
+  "name": "universidad-para-todos",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i upt-input.css -o upt.css --minify",
+    "ver": "python3 -m http.server 9431"
+  },
+  "devDependencies": { "tailwindcss": "3.4.19" }
+}
