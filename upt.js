@@ -101,7 +101,7 @@
     $('#mnav').innerHTML = links('block border-b border-border/70 px-1 py-3.5 font-semibold text-foreground/90', ' !text-accent');
     $('#cta').textContent = t.enrollBtn;
     $('#langs').innerHTML = Object.keys(LANGS).map(function (k) { return '<button type="button" data-lang="' + k + '" title="' + LANGS[k] + '" aria-pressed="' + (k === lang) + '" class="lang-btn relative flex items-center gap-1.5 rounded-[3px] px-2 py-1 text-[11px] font-bold tracking-wide text-white/80 transition-colors hover:text-white aria-pressed:hover:text-[#14202e]"><span class="relative z-10">' + flag(k) + '</span><span class="relative z-10">' + k.toUpperCase() + '</span></button>'; }).join('');
-    $('#foot').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6"><img src="upt-logo.png?v=13" alt="Universidad para Todos" class="mx-auto w-72 rounded bg-[#dde8f5] p-3"><p class="mt-1 text-sm text-[#d9b878]">' + h(t.c.motto) + '</p><p class="mt-6 border-t border-white/15 pt-6 text-sm text-white/60"><a class="underline" href="panel.html">' + h(t.admin) + '</a></p></div>';
+    $('#foot').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6"><img src="upt-logo-web.png?v=1" alt="Universidad para Todos" class="mx-auto w-72 rounded bg-white p-3"><p class="mt-1 text-sm text-[#d9b878]">' + h(t.c.motto) + '</p><p class="mt-6 border-t border-white/15 pt-6 text-sm text-white/60"><a class="underline" href="panel.html">' + h(t.admin) + '</a></p></div>';
     clock();
   }
   function toast() {
