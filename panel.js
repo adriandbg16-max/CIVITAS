@@ -55,11 +55,13 @@
       const qi = $('#civ-q', v); qi.oninput = () => { q = qi.value.trim().toLowerCase(); const p = qi.selectionStart; draw(); const n = $('#civ-q', v); n.focus(); n.setSelectionRange(p, p); };
       $$('[data-act]', v).forEach((b) => b.onclick = () => act(b.dataset.act, +b.dataset.id));
     };
+    /* Comunicado de admisión (texto del cliente), en el idioma en que se matriculó la persona. */
+    const admision = (i) => { const t = window.UPT[i.language] || window.UPT.es, p = window.UPT_PAGO; return `${t.admT.toUpperCase()}\n\n${t.f.name}: ${i.full_name}\n${t.f.email}: ${i.email}\n${t.f.program}: ${i.course_title}\n\n${t.adm.replace('{importe}', p.importe).replace('{iban}', p.iban)}`; };
     const card = (i) => {
       const m = /\s*\[\[([^\]]+)\]\]/.exec(i.comments || ''), note = (i.comments || '').replace(m ? m[0] : '', '');
       const [sl, sc] = ST[i.status] || ST.pending;
       const subj = encodeURIComponent('Su matrícula: ' + i.course_title);
-      const body = encodeURIComponent(i.status === 'accepted' ? `Hola ${i.full_name},\n\nLe confirmamos su plaza en «${i.course_title}»${i.session_date ? ' (' + fmtDate(i.session_date) + ')' : ''}.\n\nUn saludo.` : `Hola ${i.full_name},\n\nSobre su solicitud en «${i.course_title}»: lamentablemente no hemos podido darle plaza esta vez.\n\nUn saludo.`);
+      const body = encodeURIComponent(i.status === 'accepted' ? admision(i) : `Hola ${i.full_name},\n\nSobre su solicitud en «${i.course_title}»: lamentablemente no hemos podido darle plaza esta vez.\n\nUn saludo.`);
       return `<article class="civ-card">
         <div class="civ-card-h"><div><h3>${h(i.full_name)}</h3><p class="civ-course">${h(i.course_title)}</p></div><span class="civ-pill ${sc}">${sl}</span></div>
         <dl class="civ-data">

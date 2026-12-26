@@ -104,3 +104,31 @@ body{background-color:#e9f0f8}#site-header .hdr,#site-header.solid .hdr,#mobile-
 @media (min-width:1280px){.hdr-row{flex-wrap:nowrap}.qbox{order:0;flex:1;min-width:0;width:auto;margin:0 1rem;min-height:6.5rem;border-bottom:0;border-left:4px solid #b58b3f;border-right:4px solid #b58b3f;border-radius:.5rem;font-size:1.45rem}#site-header .hdr-row #nav{margin-left:0}}
 /* Barra del logo entera en blanco, sin recuadro, y letras más grandes */
 #site-header .hdr,#site-header.solid .hdr,#mobile-menu{background:#fff}.brand-logo{height:9.5rem}@media (max-width:640px){.brand-logo{height:7.5rem}}
+
+/* ── Inteligencia Cívica.org (diciembre 2026): azul profundo y dorado ── */
+:root{--primary:219 68% 20%;--foreground:219 50% 13%;--muted-foreground:217 18% 34%;--accent:41 67% 31%;--ring:219 68% 20%}
+#foot{background:#0a1a38}
+.navy{background:radial-gradient(120% 140% at 85% 0,#1b3f86 0,#10295a 45%,#0a1a38 100%)}
+.tint{background:#dde8f5}.panel{background:#f7fafd}
+#site-header .hdr{border-bottom:1px solid #d9c48d}
+.brand-logo{height:8rem}@media (max-width:640px){.brand-logo{height:6.25rem}}
+.hdr-row{flex-wrap:nowrap}
+.site-name{display:none;font-family:var(--font-heading);font-weight:700;font-size:1.55rem;line-height:1.1;color:hsl(var(--primary));white-space:nowrap}.site-name span{color:hsl(var(--accent))}
+@media (min-width:640px) and (max-width:1023px),(min-width:1360px){.site-name{display:block}}
+.qbox,.qbox:where(*){order:0;width:100%;margin:0;min-height:4rem;padding:.6rem 1rem;border:0;border-bottom:3px solid #c19a3d;border-radius:0;font-size:1.05rem}
+@media (min-width:640px){.qbox{font-size:1.35rem}}
+.lockup{background:#fff;border:1px solid #e6c774;outline:1px solid rgba(230,199,116,.5);outline-offset:8px;padding:2rem 1.25rem;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);margin:8px}
+.lockup p{font-family:var(--font-heading);font-weight:600;font-size:clamp(1.15rem,2.1vw,1.6rem);line-height:1.25;color:#8f6a1c;text-wrap:balance;font-variant-caps:small-caps}.lockup img{margin:1.1rem auto;width:100%;max-width:27rem;height:auto}
+.cover{width:100%;max-width:20rem;aspect-ratio:886/1329;box-shadow:0 22px 44px -14px rgba(10,26,56,.55)}
+.cover2{container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7% 7%;color:#fff;background:linear-gradient(#0a1a38,#1b3f86 60%,#0a1a38);border:3px solid #c19a3d;font-family:var(--font-heading);text-align:center}
+.cover2 .top{font-size:5.4cqw;letter-spacing:.04em;font-weight:500}.cover2 .plate{background:#fff;padding:5%;width:100%}.cover2 .plate img{width:100%}
+.cover2 strong{font-size:8.6cqw;line-height:1.12;color:#f0dca8;text-wrap:balance}.cover2>i{font-size:5.6cqw;line-height:1.25;text-wrap:balance}.cover2 span{font-size:4.4cqw;line-height:1.35}.cover2 span b{display:block;font-size:5.4cqw}
+.formula{font-family:var(--font-heading);font-weight:600;font-size:clamp(1.1rem,2.4vw,1.75rem);line-height:1.5;text-transform:uppercase}.formula i{font-style:normal;color:#e6c774}.formula b{display:inline-block;color:#0a1a38;background:#e6c774;padding:0 .6em;border-radius:.2em}
+.gift{background:linear-gradient(#10295a,#0a1a38);border:3px solid #c19a3d;color:#fff;text-align:center;padding:2.5rem 1.5rem;box-shadow:0 22px 44px -14px rgba(10,26,56,.55)}
+.gift small{display:block;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e6c774;font-size:.9rem}.gift strong{display:block;margin-top:1rem;font-family:var(--font-heading);font-size:1.7rem;line-height:1.2;text-wrap:balance}
+/* Certificado y carnet según REGALOS.pdf */
+.cert{width:100%}.cert .in{top:20.6%;font-size:2.8cqw}.cert h3{font-size:5.2cqw}.cert p{margin-top:1.1cqw}.cert .who{text-align-last:auto;font-size:2.65cqw}.cert .big{font-size:4.2cqw}.cert .crs{font-size:3.1cqw;font-weight:800;line-height:1.18}
+.cert .sign{bottom:12.5%}.cert .sign .firma{text-align:center}
+.cert .bar{position:absolute;left:9%;right:9%;bottom:3%;background:#1f3864;color:#fff;font-weight:800;font-size:4cqw;line-height:1.25;padding:1.4cqw;border-radius:1.5cqw}
+.carnet{margin-top:0;width:100%}.carnet .k1 .in{left:11%;right:11%;top:33%;font-size:2.85cqw}.carnet .k2{background-image:url(upt-carnet1.jpg?v=12)}.carnet .k2 .in{left:11%;right:11%;top:34%;font-size:2.65cqw}.carnet .seal{position:absolute;right:8%;bottom:7%;width:13%}
+#view h2,#view h3,.gift strong,.cover2 strong{hyphens:auto;overflow-wrap:break-word}@media (min-width:641px){#view h2,#view h3{hyphens:manual}}

@@ -1,4 +1,4 @@
-# Web de Universidad para Todos
+# Web de Inteligencia Cívica.org (Universidad para Todos)
 
 Web estática publicada con GitHub Pages desde la rama `main` (raíz del repositorio).
 - Web: https://adriandbg16-max.github.io/CIVITAS/
@@ -16,9 +16,9 @@ Responde en español, breve y sin tecnicismos.
 ## Archivos que usa la web
 | Archivo | Para qué |
 |---|---|
-| `index.html` | Cabecera (reloj, idiomas, logo, frases, menú) |
-| `upt.js` | Páginas: Home, Certificación, Matrícula, Varios; certificado y carnet; formulario |
-| `content.js` | Todos los textos en ES, EN, FR y DE. Si cambias uno, cambia los cuatro |
+| `index.html` | Cabecera (reloj, idiomas, logo, nombre, menú) |
+| `upt.js` | Páginas: Inicio, Director, Siglo XXI, Certificación, Matrícula; carrusel de frases; certificado y carnet; formulario |
+| `content.js` | Todos los textos en ES, EN, FR y DE, los dos programas, los regalos y los datos de pago. Si cambias uno, cambia los cuatro |
 | `upt-input.css` | Estilos propios. **Edita este, nunca `upt.css`** |
 | `upt.css` | Se genera solo |
 | `secure.js` | Cifra DNI y domicilio |
@@ -44,9 +44,10 @@ y abre http://localhost:9431/
 3. Tarda 1-2 minutos. Comprueba la web publicada en ordenador y móvil.
 
 ## Datos compartidos (no están en el repositorio)
-Cursos, ajustes de portada (vídeo, foto, galería, WhatsApp) y matrículas están en una base de datos en Base44 (ver `civlive.js`). Se gestionan desde el panel. Es la base real: no crees matrículas de prueba sin borrarlas después, y no borres las de otras personas. `upt.js` tiene valores de reserva por si no responde.
+Las matrículas y el WhatsApp están en una base de datos en Base44 (ver `civlive.js`). Se gestionan desde el panel. Es la base real: no crees matrículas de prueba sin borrarlas después, y no borres las de otras personas. Los cursos y el vídeo, la foto y la galería de portada del panel ya no se ven en la web: los programas están en `content.js`.
 
 El DNI y el domicilio se ven en el panel con una clave que no está en el repositorio. La persona la escribe ella misma en el panel; no la pidas ni la guardes.
 
 ## Pendiente
-- Importe de la gestión e IBAN correcto, que tiene que confirmar el cliente (`window.UPT_PAGO` en `content.js`).
+- Confirmar con el cliente el importe y el IBAN ya publicados (`window.UPT_PAGO` en `content.js`).
+- Dominio propio con el nombre Inteligencia Cívica.org.
