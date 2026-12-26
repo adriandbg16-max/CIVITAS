@@ -32,7 +32,7 @@
   };
   var flag = function (k, size) { return '<svg viewBox="0 0 30 20" class="' + (size || 'h-3.5 w-5') + ' rounded-[3px] shadow-[0_0_0_1px_rgba(0,0,0,0.18)]" aria-hidden="true">' + FLAGS[k] + '</svg>'; };
 
-  function lockup(t) { return '<div class="lockup"><p>' + h(t.logoTop) + '</p><img src="upt-logo-2027.png?v=1" alt="Universidad para Todos" width="622" height="322"><p>' + h(t.logoBottom) + '</p></div>'; }
+  function lockup(t) { return '<div class="lockup"><img src="upt-logo-completo.png?v=2" alt="' + h(t.logoTop + ' · Universidad para Todos · ' + t.logoBottom) + '" width="620" height="540"></div>'; }
   function hero(t) {
     return '<section class="navy text-white"><div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20"><div class="animate-heroin"><p class="flex items-center gap-3 font-heading text-lg font-semibold text-[#e6c774]"><span class="h-px w-10 bg-[#e6c774]"></span>' + SITE + '</p>' +
       '<h1 class="mt-6 text-balance text-[2.1rem] font-semibold leading-[1.15] sm:text-5xl">' + h(t.quotes[0]) + '</h1>' +
@@ -40,7 +40,7 @@
   }
   function programs(t) {
     var covers = ['<img src="upt-inteligencia-civica.jpg" alt="' + h(t.coverAlt) + '" width="886" height="1329" class="cover">',
-      '<div class="cover cover2" aria-hidden="true"><b class="top">UNIVERSIDAD PARA TODOS</b><div class="plate"><img src="upt-logo-2027.png?v=1" alt=""></div><strong>' + h(t.programs[1].title) + '</strong><i>' + h(t.programs[1].sub) + '</i><span><b>Dr. ' + DIRECTOR + '</b>' + h(t.creator) + '</span></div>'];
+      '<div class="cover cover2" aria-hidden="true"><b class="top">UNIVERSIDAD PARA TODOS</b><div class="plate"><img src="upt-logo-completo.png?v=2" alt=""></div><strong>' + h(t.programs[1].title) + '</strong><i>' + h(t.programs[1].sub) + '</i><span><b>Dr. ' + DIRECTOR + '</b>' + h(t.creator) + '</span></div>'];
     return '<div class="mt-10 grid gap-8 md:grid-cols-2">' + t.programs.map(function (p, i) {
       return '<article class="panel flex flex-col items-center border-t-4 border-[#c19a3d] p-6 text-center shadow-xl sm:p-9">' + covers[i] + '<h3 class="mt-8 text-balance text-2xl font-semibold leading-snug text-primary">' + h(p.title) + '</h3><p class="mt-3 text-lg italic text-muted-foreground">' + h(p.sub) + '</p><div class="mt-auto w-full pt-7"><a class="' + NAVY + ' w-full" href="#matricula" data-pick="program:' + i + '">' + h(t.enrollBtn) + arrow + '</a></div></article>'; }).join('') + '</div>';
   }
@@ -105,7 +105,7 @@
     $('#mnav').innerHTML = links('block border-b border-border/70 px-1 py-3.5 font-semibold text-foreground/90', ' !text-accent');
     $('#cta').textContent = t.enrollBtn;
     $('#langs').innerHTML = Object.keys(LANGS).map(function (k) { return '<button type="button" data-lang="' + k + '" title="' + LANGS[k] + '" aria-pressed="' + (k === lang) + '" class="lang-btn relative flex items-center gap-1.5 rounded-[3px] px-2 py-1 text-[11px] font-bold tracking-wide text-white/80 transition-colors hover:text-white aria-pressed:hover:text-[#14202e]"><span class="relative z-10">' + flag(k) + '</span><span class="relative z-10">' + k.toUpperCase() + '</span></button>'; }).join('');
-    $('#foot').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6"><img src="upt-logo-2027.png?v=1" alt="Universidad para Todos" class="mx-auto w-72 rounded bg-white p-4"><p class="mt-5 font-heading text-xl font-semibold">' + SITE + '</p><p class="mt-1 text-sm text-[#e6c774]">' + h(t.c.motto) + '</p><p class="mt-6 border-t border-white/15 pt-6 text-sm text-white/60"><a class="underline" href="panel.html">' + h(t.admin) + '</a></p></div>';
+    $('#foot').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6"><img src="upt-logo-completo.png?v=2" alt="Universidad para Todos" class="mx-auto w-72 rounded bg-white p-4"><p class="mt-5 font-heading text-xl font-semibold">' + SITE + '</p><p class="mt-1 text-sm text-[#e6c774]">' + h(t.c.motto) + '</p><p class="mt-6 border-t border-white/15 pt-6 text-sm text-white/60"><a class="underline" href="panel.html">' + h(t.admin) + '</a></p></div>';
     clock();
   }
   function toast() {
