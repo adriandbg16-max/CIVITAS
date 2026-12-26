@@ -24,6 +24,7 @@ Responde en español, breve y sin tecnicismos.
 | `secure.js` | Cifra DNI y domicilio |
 | `civlive.js` | Conexión con la base de datos |
 | `panel.html`, `panel.js`, `panel-api.js`, `panel.css` | Panel de gestión |
+| `practicas/` | Copia de la web y del panel para que el cliente practique, con datos inventados que solo se guardan en su navegador. No toca la base real |
 | `upt-*.jpg/png`, `portada*` | Imágenes y vídeo |
 
 El resto de archivos (`app.*`, `civsite.js`, `curso-*`, `galeria-*`, `civitas-*.zip`, `blueprint-demo.json`) son de una versión antigua: no se usan.
